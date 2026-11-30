@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f8">
+  <meta name="description" content="A calm, clear place to track your income, expenses, balance, and monthly spending in Nigerian naira.">
+  <title>My Money — personal finance tracker</title>
+  <link rel="icon" type="image/svg+xml" href="./brand-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="My Money home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M8 25.5 17.9 7l4.2 8.1L28 25.5H8Z"/><path d="m13.2 25.5-5-9.6 5.1 9.6"/><path d="M17 25.5v-5.1"/></svg></span>
+        <span>my money<span class="brand-period">.</span></span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="primary-nav">
+        <a class="nav-item active" href="#top" data-nav="overview"><span class="nav-icon" data-icon="grid"></span><span>Overview</span></a>
+        <a class="nav-item" href="#transactions" data-nav="transactions"><span class="nav-icon" data-icon="arrows"></span><span>Transactions</span><span class="nav-count" id="nav-count">0</span></a>
+        <a class="nav-item" href="#insights" data-nav="insights"><span class="nav-icon" data-icon="chart"></span><span>Insights</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note">
+          <span class="note-orbit" aria-hidden="true"><span></span><span></span><span></span></span>
+          <p class="note-kicker">A little reminder</p>
+          <p class="note-copy">Small steps add up. You’re doing better than you think.</p>
+          <span class="note-spark" aria-hidden="true">✳</span>
+        </div>
+        <button class="profile-button" id="profile-button" type="button" aria-label="Open data settings">
+          <span class="avatar">S</span>
+          <span class="profile-copy"><strong>Your finances</strong><small>Private on this device</small></span>
+          <span class="profile-more" data-icon="more"></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="local-status"><span class="status-dot"></span>Saved on this device</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Switch to dark mode"><span class="theme-toggle-icon" data-icon="moon"></span><span class="theme-toggle-label">Dark mode</span></button>
+          <button class="icon-button mobile-add" id="mobile-add" aria-label="Add transaction" type="button"><span data-icon="plus"></span></button>
+          <button class="avatar top-avatar" aria-label="Your local finance workspace" type="button">S</button>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span id="today-label">MONDAY, NOVEMBER 30</span></div>
+          <h1>Your money, <em>in a better place.</em></h1>
+          <p class="intro-copy">A clear view of what’s coming in, going out, and everything in between.</p>
+        </div>
+        <button class="button button-primary" id="add-transaction" type="button"><span class="button-icon" data-icon="plus"></span><span>Add transaction</span></button>
+      </section>
+
+      <section class="overview-grid" aria-label="Financial overview">
+        <article class="balance-card">
+          <div class="balance-top"><div class="balance-label"><span class="balance-icon" data-icon="wallet"></span><span>Available balance</span></div><span class="balance-period"><span class="live-dot"></span><span id="balance-period-label">ALL TIME</span></span></div>
+          <div class="balance-value" id="balance-value">₦0.00</div>
+          <div class="balance-bottom"><span class="balance-caption"><span class="balance-trend" data-icon="trend"></span><span id="balance-note">Add income and expenses to begin</span></span><span class="balance-spark" aria-hidden="true"><svg viewBox="0 0 122 36"><path d="M1 31 14 26 23 28 34 17 45 21 55 12 66 16 78 7 87 13 99 4 110 8 121 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 31 14 26 23 28 34 17 45 21 55 12 66 16 78 7 87 13 99 4 110 8 121 2V36H1Z" fill="url(#spark-fill)" opacity=".28"/><defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbcbcb"/><stop offset="1" stop-color="#cbcbcb" stop-opacity="0"/></linearGradient></defs></svg></span></div>
+        </article>
+        <article class="metric-card income-card"><div class="metric-top"><span class="metric-icon income-icon" data-icon="arrow-down"></span><span class="metric-change" id="income-change">THIS MONTH</span></div><p class="metric-label">Income</p><div class="metric-value" id="income-value">₦0.00</div><div class="metric-foot"><span class="metric-foot-dot income-dot"></span><span>Money in <span id="income-count">0</span> times</span></div></article>
+        <article class="metric-card expense-card"><div class="metric-top"><span class="metric-icon expense-icon" data-icon="arrow-up"></span><span class="metric-change" id="expense-change">THIS MONTH</span></div><p class="metric-label">Expenses</p><div class="metric-value" id="expense-value">₦0.00</div><div class="metric-foot"><span class="metric-foot-dot expense-dot"></span><span>Across <span id="expense-count">0</span> purchases</span></div></article>
+      </section>
+
+      <section class="charts-grid" id="insights" aria-label="Spending insights">
+        <article class="panel trend-panel">
+          <div class="panel-heading"><div><div class="section-kicker"><span class="kicker-mark">↗</span>THE BIG PICTURE</div><h2>Income vs. expenses</h2></div><label class="select-wrap chart-select"><span class="sr-only">Chart time range</span><select id="range-select" aria-label="Chart time range"><option value="6">Last 6 months</option><option value="3">Last 3 months</option><option value="12">Last 12 months</option></select><span data-icon="chevron"></span></label></div>
+          <div class="chart-legend"><span><i class="legend-swatch income-swatch"></i>Income</span><span><i class="legend-swatch expense-swatch"></i>Expenses</span></div>
+          <div class="bar-chart-wrap" id="bar-chart" role="img" aria-label="Income and expenses by month"></div>
+        </article>
+        <article class="panel spending-panel">
+          <div class="panel-heading"><div><div class="section-kicker"><span class="kicker-mark coral-mark">◔</span>WHERE IT GOES</div><h2>Spending by category</h2></div><label class="select-wrap month-select"><span class="sr-only">Summary month</span><select id="month-select" aria-label="Select summary month"></select><span data-icon="chevron"></span></label></div>
+          <div class="donut-layout"><div class="donut-wrap" id="donut-chart" role="img" aria-label="Spending by category"></div><div class="category-legend" id="category-legend"></div></div>
+          <div class="spending-total"><div><span>Spent this month</span><strong id="spending-total">$0.00</strong></div><div class="monthly-net"><span>Net change</span><strong id="monthly-net">$0.00</strong></div></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transactions-heading"><div><div class="section-kicker"><span class="kicker-mark blue-mark">≋</span>THE PAPER TRAIL</div><h2>Recent transactions <span class="heading-count" id="heading-count">0</span></h2></div><button class="text-button" id="export-csv" type="button"><span data-icon="download"></span>Export CSV</button></div>
+        <div class="ledger-toolbar"><div class="filter-tabs" role="group" aria-label="Filter transactions by type"><button class="filter-tab active" data-filter="all" type="button">All <span id="count-all">0</span></button><button class="filter-tab" data-filter="income" type="button">Income</button><button class="filter-tab" data-filter="expense" type="button">Expenses</button></div><div class="ledger-tools"><label class="search-box"><span data-icon="search"></span><input id="search-input" type="search" placeholder="Search transactions" aria-label="Search transactions"></label><label class="select-wrap category-select"><span class="sr-only">Filter by category</span><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select><span data-icon="chevron"></span></label></div></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">TRANSACTION</th><th scope="col">CATEGORY</th><th scope="col">DATE</th><th scope="col" class="amount-head">AMOUNT</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="transaction-list"></tbody></table></div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-orbit">✳</span><strong id="empty-title">A fresh page.</strong><p id="empty-copy">Add your first transaction and your money story starts here.</p><button class="button button-primary button-small" id="empty-add" type="button"><span data-icon="plus"></span>Add a transaction</button></div>
+        <div class="ledger-footer"><span id="ledger-summary">Showing 0 transactions</span><div class="ledger-footer-actions"><button class="text-button subtle-button" id="show-all" type="button" hidden>Show all</button><button class="text-button subtle-button" id="clear-data" type="button">Clear all data</button></div></div>
+      </section>
+      <footer class="page-footer"><span>Made for clarity, not complexity.</span><span><span class="privacy-mark">●</span> Your data stays in this browser.</span></footer>
+    </main>
+  </div>
+
+  <dialog class="transaction-dialog" id="transaction-dialog" aria-labelledby="dialog-title">
+    <form id="transaction-form" novalidate>
+      <div class="dialog-top"><div><span class="section-kicker">KEEP YOUR BOOKS</span><h2 id="dialog-title">Add a transaction</h2></div><button type="button" class="dialog-close" id="dialog-close" aria-label="Close dialog"><span data-icon="close"></span></button></div>
+      <div class="type-switch" role="group" aria-label="Transaction type"><button class="type-option active" data-type="expense" type="button"><span class="type-option-icon" data-icon="arrow-up"></span>Expense</button><button class="type-option" data-type="income" type="button"><span class="type-option-icon" data-icon="arrow-down"></span>Income</button></div>
+      <input type="hidden" id="entry-type" value="expense"><input type="hidden" id="entry-id">
+      <label class="form-label" for="entry-description">What was it for?</label><input class="form-input" id="entry-description" type="text" maxlength="60" placeholder="e.g. Weekly groceries" required>
+      <div class="form-row"><div><label class="form-label" for="entry-amount">Amount (NGN)</label><div class="amount-input"><span id="currency-prefix">₦</span><input id="entry-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div><div><label class="form-label" for="entry-date">Date</label><input class="form-input" id="entry-date" type="date" required></div></div>
+      <label class="form-label" for="entry-category">Category</label><select class="form-input" id="entry-category" required></select>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="dialog-cancel">Cancel</button><button type="submit" class="button button-primary" id="save-entry"><span class="button-icon" data-icon="check"></span>Save transaction</button></div>
+      <p class="dialog-privacy"><span class="privacy-mark">●</span> Saved privately on this device</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
